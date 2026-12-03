@@ -1,197 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <script src="https://js.puter.com/v2/"></script>
-  <meta name="description" content="Free OCR A-Level Physics (H556) unseen calculation question generator across all 51 Year 12 and Year 13 topics, with instant marking, 2-line formula hints, and step-by-step feedback." />
-  <meta name="keywords" content="OCR A Physics, A Level Physics questions, H556 revision, OCR Physics calculator practice, unseen physics questions" />
-  <meta name="robots" content="index, follow" />
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCR A Physics - Unseen Question Trainer</title>
-  <style>
-    :root {
-      --bg-dark: #121216;
-      --panel-dark: #18181e;
-      --input-dark: #24242d;
-      --gold: #dab266;
-      --silver: #d2d2dc;
-      --green: #78e68c;
-      --red: #ff8282;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--gold);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
-      min-height: 100vh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 880px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    header {
-      text-align: center;
-    }
-
-    header h1 {
-      font-family: Georgia, serif;
-      font-size: 1.75rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      color: var(--silver);
-      font-size: 0.9rem;
-    }
-
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-      background-color: var(--panel-dark);
-      border: 1px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 6px;
-    }
-
-    select, input, button {
-      background-color: var(--input-dark);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 9px 14px;
-      font-size: 0.95rem;
-      border-radius: 4px;
-      outline: none;
-    }
-
-    select {
-      flex: 1;
-      min-width: 260px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    input {
-      color: #ffffff;
-      font-family: "Consolas", "Courier New", monospace;
-      font-weight: bold;
-    }
-
-    input::placeholder {
-      color: #888896;
-      font-weight: normal;
-    }
-
-    button {
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    button:hover:not(:disabled) {
-      background-color: #30303d;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      color: var(--silver);
-      border-color: var(--silver);
-    }
-
-    .display-box {
-      background-color: var(--panel-dark);
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      padding: 24px 28px;
-      min-height: 320px;
-      font-family: Georgia, serif;
-      font-size: 1.15rem;
-      line-height: 1.65;
-      white-space: pre-wrap;
-      overflow-y: auto;
-    }
-
-    .status-correct { color: var(--green); }
-    .status-wrong { color: var(--red); }
-    .status-neutral { color: var(--gold); }
-
-    .status-bar {
-      justify-content: space-between;
-      font-size: 0.9rem;
-      color: var(--silver);
-    }
-
-    .streak-badge {
-      font-weight: bold;
-      color: var(--gold);
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>OCR A-Level Physics — Unseen Question Trainer</h1>
-      <p>Infinite exam-style calculation practice across all 51 H556 sub-topics</p>
-    </header>
-
-    <!-- Status & Score Bar (Zero API key required for visitors!) -->
-    <div class="bar status-bar">
-      <div>Mode: <strong>Free Public Access (No Key Needed)</strong></div>
-      <div class="streak-badge" id="scoreDisplay">Score: 0 / 0 | Streak: 0</div>
-    </div>
-
-    <!-- Top Bar: Topic Selector + Generate Button -->
-    <div class="bar">
-      <select id="topicSelect"></select>
-      <button id="generateBtn">Generate Unseen Question</button>
-    </div>
-
-    <!-- Main Question & Feedback Display -->
-    <div id="displayBox" class="display-box status-neutral">Pick any of the 51 OCR A Physics topics above and click "Generate Unseen Question".
-
-• No sign-up or API key required — ready to use immediately.
-• Stuck on a formula? Click "2-Line Hint" below without spoiling the answer.
-• Standard form works directly in the answer box (e.g. 2.54e-10).</div>
-
-    <!-- Bottom Bar: Answer Box + Check + Hint -->
-    <div class="bar">
-      <label for="answerInput" style="color: var(--silver); font-weight: 600;">Your numeric answer:</label>
-      <input type="text" id="answerInput" placeholder="e.g. 240 or 1.5e-3" style="width: 180px;" />
-      <button id="checkBtn" disabled>Check Answer</button>
-      <button id="hintBtn" class="btn-secondary" disabled>2-Line Hint</button>
-    </div>
-  </div>
-
-  <script>
-    // Optional: If you want to use a Pollinations Publishable Key (pk_...) later, paste it here:
-    const PUBLIC_KEY = "";
-
     const TOPICS = [
       // MODULE 1 & 2: Foundations & Practicals
       "SI Units, Prefixes and Base Unit Derivations",
@@ -259,7 +65,6 @@
     const hintBtn = document.getElementById("hintBtn");
     const scoreDisplay = document.getElementById("scoreDisplay");
 
-    // Populate dropdown immediately on load
     TOPICS.forEach((topic, index) => {
       const opt = document.createElement("option");
       opt.value = topic;
@@ -273,18 +78,10 @@
     let correctCount = 0;
     let totalCount = 0;
     let streak = 0;
+    let lastVariantMap = {};
 
     function updateScoreboard() {
       scoreDisplay.textContent = `Score: ${correctCount} / ${totalCount} | Streak: ${streak}`;
-    }
-
-    function cleanPlainText(str) {
-      return (str || "")
-        .replace(/\\\(|\\\)|\\\[|\\\]/g, "")
-        .replace(/\\text\{([^}]*)\}/g, "$1")
-        .replace(/\\times/g, "x")
-        .replace(/\\approx/g, "~")
-        .trim();
     }
 
     function parseNumeric(val) {
@@ -295,105 +92,742 @@
         .replace(/(?<!^)(?<![eE])-/g, "e-");
       return parseFloat(cleaned);
     }
-        function generateLocalFallback(topic, seed) {
-      // Deterministic-feeling random numbers per click
-      const r = (min, max, dp = 1) => {
-        const val = min + Math.random() * (max - min);
-        return Number(val.toFixed(dp));
-      };
 
-      const templates = [
+    const rand = (min, max, dp = 1) => Number((min + Math.random() * (max - min)).toFixed(dp));
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const sig = (num, sf = 3) => Number(num.toPrecision(sf));
+
+    // Distinct, topic-accurate generators for all 51 OCR A Physics topics (each with multiple variations)
+    const GENERATORS = {
+      0: [ // 1. SI Units, Prefixes
         () => {
-          const m = r(1.2, 8.5, 1), v = r(2.0, 9.0, 1);
-          const rho = Number((m / (v * 1e-4)).toFixed(0));
-          const u = Number((1000 * 9.81 * v * 1e-4).toFixed(2));
-          const ans = Number((m * 9.81 - u).toFixed(2));
+          const mw = rand(1.5, 9.5, 1), min = randInt(12, 45);
+          const ans = sig(mw * 1e6 * min * 60);
           return {
-            question: `A solid metal block of mass ${m} kg and volume ${v} x 10^-4 m^3 is fully submerged in water (density 1000 kg m^-3). Calculate the resultant downward force on the block. (g = 9.81 N kg^-1)`,
-            hint: `Resultant downward force = Weight (mg) - Upthrust (rho_fluid * g * V).`,
-            working: `1. Weight = ${m} x 9.81 = ${(m * 9.81).toFixed(2)} N\n2. Upthrust = 1000 x 9.81 x ${v}e-4 = ${u} N\n3. Resultant = ${(m * 9.81).toFixed(2)} - ${u} = ${ans} N`,
-            answer: ans,
-            unit: "N"
+            question: `A wind turbine generates an average electrical power of ${mw} MW over a period of ${min} minutes. Calculate the total energy transferred in joules (J).`,
+            hint: `Convert megawatts (10^6 W) and minutes (60 s) into base SI units, then use E = P x t.`,
+            working: `1. P = ${mw} x 10^6 W, t = ${min} x 60 = ${min * 60} s\n2. E = P x t = (${mw} x 10^6) x ${min * 60} = ${ans} J`,
+            answer: ans, unit: "J"
           };
         },
         () => {
-          const u = r(4.0, 18.0, 1), a = r(1.5, 5.5, 1), t = r(3.0, 9.0, 1);
-          const ans = Number((u * t + 0.5 * a * t * t).toFixed(1));
+          const areaMm2 = rand(1.2, 8.5, 1), lenCm = randInt(25, 95);
+          const ans = sig(areaMm2 * 1e-6 * lenCm * 1e-2);
           return {
-            question: `A car travelling at ${u} m s^-1 accelerates uniformly at ${a} m s^-2 for ${t} s. Calculate the total displacement covered during this time.`,
-            hint: `Use s = ut + 0.5 a t^2.`,
-            working: `1. s = (${u} x ${t}) + 0.5 x ${a} x ${t}^2\n2. s = ${(u * t).toFixed(2)} + ${(0.5 * a * t * t).toFixed(2)} = ${ans} m`,
-            answer: ans,
-            unit: "m"
-          };
-        },
-        () => {
-          const v = r(6.0, 24.0, 1), r1 = r(10, 40, 0), r2 = r(15, 60, 0);
-          const ans = Number((v * (r2 / (r1 + r2))).toFixed(2));
-          return {
-            question: `A potential divider has a ${r1} ohm resistor and a ${r2} ohm resistor connected in series across a ${v} V supply of negligible internal resistance. Calculate the p.d. across the ${r2} ohm resistor.`,
-            hint: `Use V_out = V_in x (R2 / (R1 + R2)).`,
-            working: `1. V_out = ${v} x (${r2} / (${r1} + ${r2}))\n2. V_out = ${ans} V`,
-            answer: ans,
-            unit: "V"
+            question: `A uniform copper wire has a cross-sectional area of ${areaMm2} mm^2 and a length of ${lenCm} cm. Calculate the volume of the wire in m^3.`,
+            hint: `1 mm^2 = 10^-6 m^2 and 1 cm = 10^-2 m. Multiply area by length in metres.`,
+            working: `1. A = ${areaMm2} x 10^-6 m^2, L = ${lenCm} x 10^-2 m\n2. V = A x L = ${ans} m^3`,
+            answer: ans, unit: "m^3"
           };
         }
-      ];
+      ],
+      1: [ // 2. Percentage Uncertainties
+        () => {
+          const v = rand(6.0, 15.0, 1), dv = 0.2, i = rand(1.2, 4.5, 2), di = 0.05;
+          const pct = ((dv / v) + (di / i)) * 100;
+          const ans = sig(pct);
+          return {
+            question: `In an experiment to find resistance R = V / I, a student measures V = (${v} ± ${dv}) V and I = (${i} ± ${di}) A. Calculate the total percentage uncertainty in R.`,
+            hint: `When dividing quantities, add their individual percentage uncertainties: %U(R) = %U(V) + %U(I).`,
+            working: `1. %U(V) = (${dv}/${v}) x 100 = ${(dv/v*100).toFixed(2)}%\n2. %U(I) = (${di}/${i}) x 100 = ${(di/i*100).toFixed(2)}%\n3. Total %U = ${ans}%`,
+            answer: ans, unit: "%"
+          };
+        },
+        () => {
+          const r = rand(2.5, 6.5, 1), dr = 0.1;
+          const ans = sig(3 * (dr / r) * 100);
+          return {
+            question: `The radius of a steel ball bearing is measured as r = (${r} ± ${dr}) mm. Using V = (4/3) pi r^3, calculate the percentage uncertainty in its volume.`,
+            hint: `For a quantity raised to power n (r^3), multiply its percentage uncertainty by n.`,
+            working: `1. %U(r) = (${dr}/${r}) x 100 = ${(dr/r*100).toFixed(2)}%\n2. %U(V) = 3 x %U(r) = ${ans}%`,
+            answer: ans, unit: "%"
+          };
+        }
+      ],
+      2: [ // 3. Graph Gradients & Intercepts
+        () => {
+          const x1 = rand(1.0, 2.5, 1), y1 = rand(2.0, 6.0, 1);
+          const x2 = rand(6.0, 10.0, 1), y2 = rand(18.0, 35.0, 1);
+          const ans = sig((y2 - y1) / (x2 - x1));
+          return {
+            question: `A line of best fit on a force-extension graph passes through (${x1} cm, ${y1} N) and (${x2} cm, ${y2} N). Calculate the spring constant k in N m^-1 from the gradient.`,
+            hint: `Gradient = delta F / delta x. Remember to convert extension from cm to metres.`,
+            working: `1. delta F = ${y2} - ${y1} = ${(y2-y1).toFixed(1)} N\n2. delta x = (${x2} - ${x1}) x 10^-2 = ${((x2-x1)*0.01).toFixed(3)} m\n3. k = delta F / delta x = ${ans} N m^-1`,
+            answer: ans, unit: "N m^-1"
+          };
+        }
+      ],
+      3: [ // 4. Scalars & Vectors
+        () => {
+          const f = randInt(40, 180), deg = randInt(20, 65);
+          const ans = sig(f * Math.cos(deg * Math.PI / 180));
+          return {
+            question: `A gardener pulls a roller with a force of ${f} N along a handle inclined at ${deg}° above the horizontal. Calculate the horizontal component of this force.`,
+            hint: `Horizontal component adjacent to the angle theta is F_x = F cos(theta).`,
+            working: `1. F_x = ${f} x cos(${deg}°)\n2. F_x = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        },
+        () => {
+          const fx = randInt(12, 45), fy = randInt(15, 50);
+          const ans = sig(Math.hypot(fx, fy));
+          return {
+            question: `Two perpendicular forces of ${fx} N due East and ${fy} N due North act simultaneously on a crate. Calculate the magnitude of the resultant force.`,
+            hint: `Use Pythagoras' theorem for perpendicular vectors: R = sqrt(F_x^2 + F_y^2).`,
+            working: `1. R = sqrt(${fx}^2 + ${fy}^2) = sqrt(${fx*fx + fy*fy})\n2. R = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      4: [ // 5. Constant Acceleration (SUVAT)
+        () => {
+          const u = rand(3.0, 14.0, 1), a = rand(1.5, 4.8, 1), t = rand(4.0, 10.0, 1);
+          const ans = sig(u * t + 0.5 * a * t * t);
+          return {
+            question: `A cyclist moving at ${u} m s^-1 accelerates uniformly at ${a} m s^-2 for ${t} s. Calculate the displacement covered during this interval.`,
+            hint: `Select the SUVAT equation without final velocity v: s = ut + 0.5 a t^2.`,
+            working: `1. s = (${u} x ${t}) + 0.5 x ${a} x ${t}^2\n2. s = ${(u*t).toFixed(2)} + ${(0.5*a*t*t).toFixed(2)} = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        },
+        () => {
+          const u = rand(18.0, 32.0, 1), s = randInt(40, 110);
+          const ans = sig((u * u) / (2 * s));
+          return {
+            question: `A train travelling at ${u} m s^-1 brakes uniformly and comes to rest in a distance of ${s} m. Calculate the magnitude of its deceleration.`,
+            hint: `Use v^2 = u^2 + 2as with final velocity v = 0.`,
+            working: `1. 0 = ${u}^2 + 2 x a x ${s}\n2. |a| = ${u}^2 / (2 x ${s}) = ${ans} m s^-2`,
+            answer: ans, unit: "m s^-2"
+          };
+        }
+      ],
+      5: [ // 6. Free Fall & Stopping Distances
+        () => {
+          const h = rand(12.0, 65.0, 1);
+          const ans = sig(Math.sqrt(2 * 9.81 * h));
+          return {
+            question: `A stone is dropped from rest from a bridge ${h} m above a river. Ignoring air resistance, calculate its impact speed. (g = 9.81 m s^-2)`,
+            hint: `Use v^2 = u^2 + 2gs with u = 0 and g = 9.81 m s^-2.`,
+            working: `1. v = sqrt(2 x 9.81 x ${h})\n2. v = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        },
+        () => {
+          const v = randInt(15, 30), tr = rand(0.55, 0.85, 2), a = rand(6.0, 8.5, 1);
+          const dThink = v * tr, dBrake = (v * v) / (2 * a);
+          const ans = sig(dThink + dBrake);
+          return {
+            question: `A car travels at ${v} m s^-1. The driver has a reaction time of ${tr} s and the brakes produce a maximum deceleration of ${a} m s^-2. Calculate the total stopping distance.`,
+            hint: `Stopping distance = Thinking distance (v x t_r) + Braking distance (v^2 / 2a).`,
+            working: `1. Thinking distance = ${v} x ${tr} = ${dThink.toFixed(2)} m\n2. Braking distance = ${v}^2 / (2 x ${a}) = ${dBrake.toFixed(2)} m\n3. Total = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      6: [ // 7. Projectile Motion
+        () => {
+          const vx = rand(8.0, 25.0, 1), h = rand(15.0, 50.0, 1);
+          const t = Math.sqrt((2 * h) / 9.81);
+          const ans = sig(vx * t);
+          return {
+            question: `A ball is rolled horizontally at ${vx} m s^-1 off the edge of a vertical cliff of height ${h} m. Calculate the horizontal distance from the base of the cliff where it lands. (g = 9.81 m s^-2)`,
+            hint: `Find time of flight vertically using h = 0.5 g t^2, then multiply by constant horizontal speed v_x.`,
+            working: `1. t = sqrt(2 x ${h} / 9.81) = ${t.toFixed(2)} s\n2. Range x = ${vx} x ${t.toFixed(2)} = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        },
+        () => {
+          const v = rand(14.0, 28.0, 1), deg = randInt(25, 55);
+          const vy = v * Math.sin(deg * Math.PI / 180);
+          const ans = sig((vy * vy) / (2 * 9.81));
+          return {
+            question: `A football is kicked at ${v} m s^-1 at an angle of ${deg}° above level ground. Ignoring air resistance, calculate the maximum height reached. (g = 9.81 m s^-2)`,
+            hint: `Initial vertical speed u_y = v sin(theta). At max height, v_y = 0, so H = u_y^2 / (2g).`,
+            working: `1. u_y = ${v} sin(${deg}°) = ${vy.toFixed(2)} m s^-1\n2. H = ${vy.toFixed(2)}^2 / (2 x 9.81) = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      7: [ // 8. Newton's Laws & Inclined Planes
+        () => {
+          const m = rand(4.0, 18.0, 1), deg = randInt(15, 40);
+          const ans = sig(m * 9.81 * Math.sin(deg * Math.PI / 180));
+          return {
+            question: `A block of mass ${m} kg rests on a smooth slope inclined at ${deg}° to the horizontal. Calculate the component of its weight acting down the slope. (g = 9.81 N kg^-1)`,
+            hint: `Component of weight parallel to an incline of angle theta is W_parallel = m g sin(theta).`,
+            working: `1. W_parallel = ${m} x 9.81 x sin(${deg}°)\n2. W_parallel = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      8: [ // 9. Drag & Terminal Velocity
+        () => {
+          const m = rand(65, 92, 0), drag = randInt(180, 480);
+          const ans = sig((m * 9.81 - drag) / m);
+          return {
+            question: `A skydiver of total mass ${m} kg experiences an upward air resistance force of ${drag} N during descent. Calculate their instantaneous downward acceleration. (g = 9.81 m s^-2)`,
+            hint: `Resultant force F_net = Weight (mg) - Drag, then a = F_net / m.`,
+            working: `1. W = ${m} x 9.81 = ${(m*9.81).toFixed(1)} N\n2. F_net = ${(m*9.81).toFixed(1)} - ${drag} = ${(m*9.81 - drag).toFixed(1)} N\n3. a = F_net / ${m} = ${ans} m s^-2`,
+            answer: ans, unit: "m s^-2"
+          };
+        }
+      ],
+      9: [ // 10. Triangle of Forces & Equilibrium
+        () => {
+          const w = randInt(50, 220), deg = randInt(25, 55);
+          const ans = sig((w / 2) / Math.cos(deg * Math.PI / 180));
+          return {
+            question: `A sign of weight ${w} N hangs symmetrically from two cables, each making an angle of ${deg}° with the vertical. Calculate the tension in each cable.`,
+            hint: `Resolve vertically: 2 T cos(theta) = Weight.`,
+            working: `1. 2 T cos(${deg}°) = ${w}\n2. T = ${w} / (2 cos(${deg}°)) = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      10: [ // 11. Moments & Principle of Moments
+        () => {
+          const f1 = randInt(120, 450), d1 = rand(0.3, 1.1, 1), d2 = rand(0.6, 1.8, 1);
+          const ans = sig((f1 * d1) / d2);
+          return {
+            question: `A uniform horizontal beam balances on a central pivot. A downward force of ${f1} N acts at ${d1} m to the left of the pivot. Calculate the downward force needed at ${d2} m to the right for equilibrium.`,
+            hint: `Principle of moments: Clockwise moment = Anticlockwise moment (F1 x d1 = F2 x d2).`,
+            working: `1. ${f1} x ${d1} = F2 x ${d2}\n2. F2 = ${(f1*d1).toFixed(2)} / ${d2} = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      11: [ // 12. Couples & Torque
+        () => {
+          const f = randInt(15, 65), d = rand(0.28, 0.55, 2);
+          const ans = sig(f * d);
+          return {
+            question: `A driver applies a couple of two equal and opposite forces of ${f} N each to opposite sides of a steering wheel of diameter ${d} m. Calculate the torque of the couple.`,
+            hint: `Torque of a couple = Force x perpendicular distance between the two forces (diameter).`,
+            working: `1. Torque = F x d = ${f} x ${d}\n2. Torque = ${ans} N m`,
+            answer: ans, unit: "N m"
+          };
+        }
+      ],
+      12: [ // 13. Density, Liquid Pressure & Upthrust
+        () => {
+          const h = rand(4.0, 28.0, 1), rho = pick([1000, 1025, 850]);
+          const ans = sig(h * rho * 9.81);
+          return {
+            question: `Calculate the hydrostatic pressure exerted by a fluid of density ${rho} kg m^-3 at a depth of ${h} m below its surface. (g = 9.81 N kg^-1)`,
+            hint: `Use p = h rho g.`,
+            working: `1. p = ${h} x ${rho} x 9.81\n2. p = ${ans} Pa`,
+            answer: ans, unit: "Pa"
+          };
+        },
+        () => {
+          const m = rand(2.5, 9.0, 1), v = rand(2.0, 7.5, 1);
+          const u = 1000 * 9.81 * v * 1e-4;
+          const ans = sig(m * 9.81 - u);
+          return {
+            question: `A solid metal block of mass ${m} kg and volume ${v} x 10^-4 m^3 is fully submerged in water (density 1000 kg m^-3). Calculate the resultant downward force on the block. (g = 9.81 N kg^-1)`,
+            hint: `Resultant downward force = Weight (mg) - Upthrust (rho_water x g x V).`,
+            working: `1. Weight = ${m} x 9.81 = ${(m*9.81).toFixed(2)} N\n2. Upthrust = 1000 x 9.81 x ${v}e-4 = ${u.toFixed(2)} N\n3. Resultant = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      13: [ // 14. Work Done
+        () => {
+          const f = randInt(35, 140), d = rand(4.0, 18.0, 1), deg = randInt(20, 50);
+          const ans = sig(f * d * Math.cos(deg * Math.PI / 180));
+          return {
+            question: `A suitcase is dragged ${d} m across a level terminal floor by a strap pulling with ${f} N at ${deg}° above the horizontal. Calculate the work done on the suitcase.`,
+            hint: `Use W = F x cos(theta).`,
+            working: `1. W = ${f} x ${d} x cos(${deg}°)\n2. W = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      14: [ // 15. KE, GPE & Efficiency
+        () => {
+          const m = rand(45, 85, 0), h = rand(4.0, 16.0, 1);
+          const ans = sig(Math.sqrt(2 * 9.81 * h));
+          return {
+            question: `A ${m} kg skateboarder drops into a smooth half-pipe from a vertical height of ${h} m starting from rest. Assuming negligible friction, calculate their speed at the bottom. (g = 9.81 m s^-2)`,
+            hint: `Equate GPE lost to KE gained: mgh = 0.5 m v^2 (mass cancels!).`,
+            working: `1. v = sqrt(2 g h) = sqrt(2 x 9.81 x ${h})\n2. v = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      15: [ // 16. Mechanical Power
+        () => {
+          const f = randInt(600, 1800), v = rand(12.0, 32.0, 1);
+          const ans = sig(f * v);
+          return {
+            question: `A car travels at a constant velocity of ${v} m s^-1 against a total resistive force of ${f} N. Calculate the useful output power of the engine.`,
+            hint: `At constant speed, driving force equals drag, so use P = F v.`,
+            working: `1. P = F x v = ${f} x ${v}\n2. P = ${ans} W`,
+            answer: ans, unit: "W"
+          };
+        }
+      ],
+      16: [ // 17. Hooke's Law & Elastic Energy
+        () => {
+          const k = randInt(40, 250), xCm = rand(3.5, 14.0, 1);
+          const x = xCm * 0.01;
+          const ans = sig(0.5 * k * x * x);
+          return {
+            question: `A spring of spring constant ${k} N m^-1 is stretched by ${xCm} cm within its elastic limit. Calculate the elastic potential energy stored in the spring.`,
+            hint: `Convert extension to metres, then use E = 0.5 k x^2.`,
+            working: `1. x = ${xCm} cm = ${x.toFixed(3)} m\n2. E = 0.5 x ${k} x ${x.toFixed(3)}^2 = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      17: [ // 18. Stress, Strain & Young Modulus
+        () => {
+          const f = randInt(80, 300), areaMm2 = rand(0.5, 2.5, 2), L = rand(1.5, 3.2, 1), dxMm = rand(0.8, 3.0, 1);
+          const stress = f / (areaMm2 * 1e-6);
+          const strain = (dxMm * 1e-3) / L;
+          const ans = sig(stress / strain);
+          return {
+            question: `A metal wire of length ${L} m and cross-sectional area ${areaMm2} mm^2 extends by ${dxMm} mm under a tensile force of ${f} N. Calculate the Young modulus of the metal in Pa.`,
+            hint: `Young modulus E = Stress / Strain = (F / A) / (delta L / L). Convert mm^2 to m^2 (x10^-6) and mm to m (x10^-3).`,
+            working: `1. Stress = ${f} / (${areaMm2}e-6) = ${stress.toExponential(2)} Pa\n2. Strain = (${dxMm}e-3) / ${L} = ${strain.toExponential(2)}\n3. E = Stress / Strain = ${ans} Pa`,
+            answer: ans, unit: "Pa"
+          };
+        }
+      ],
+      18: [ // 19. Linear Momentum & Collisions
+        () => {
+          const m1 = rand(1.2, 4.0, 1), u1 = rand(2.5, 7.5, 1), m2 = rand(1.5, 5.0, 1);
+          const ans = sig((m1 * u1) / (m1 + m2));
+          return {
+            question: `A trolley of mass ${m1} kg moving at ${u1} m s^-1 collides and sticks to a stationary trolley of mass ${m2} kg on a frictionless track. Calculate their common speed after the collision.`,
+            hint: `Conservation of momentum: m1 u1 = (m1 + m2) v.`,
+            working: `1. ${m1} x ${u1} = (${m1} + ${m2}) x v\n2. v = ${(m1*u1).toFixed(2)} / ${(m1+m2).toFixed(1)} = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      19: [ // 20. Impulse
+        () => {
+          const m = 0.058, u = randInt(18, 32), v = randInt(22, 38), dt = rand(0.012, 0.035, 3);
+          const ans = sig((m * (v - (-u))) / dt);
+          return {
+            question: `A tennis ball of mass 0.058 kg approaches a racket at ${u} m s^-1 and rebounds directly opposite at ${v} m s^-1. If contact lasts ${dt} s, calculate the magnitude of the average force exerted on the ball.`,
+            hint: `Momentum is a vector! Change in momentum delta p = m(v - (-u)) = m(v + u). Then F = delta p / delta t.`,
+            working: `1. delta p = 0.058 x (${v} + ${u}) = ${(0.058*(v+u)).toFixed(3)} N s\n2. F = delta p / ${dt} = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      20: [ // 21. Charge, Current & Drift Velocity
+        () => {
+          const i = rand(0.8, 4.5, 1), areaMm2 = rand(0.8, 3.0, 1);
+          const n = 8.5e28, e = 1.6e-19;
+          const ans = sig(i / (areaMm2 * 1e-6 * n * e));
+          return {
+            question: `A copper wire of cross-sectional area ${areaMm2} mm^2 carries a current of ${i} A. Given free electron number density n = 8.5 x 10^28 m^-3, calculate the mean drift velocity of the electrons. (e = 1.60 x 10^-19 C)`,
+            hint: `Use I = A n e v, converting area from mm^2 to m^2 (x 10^-6).`,
+            working: `1. v = I / (A n e) = ${i} / (${areaMm2}e-6 x 8.5e28 x 1.6e-19)\n2. v = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      21: [ // 22. Potential Difference, EMF & Electronvolt
+        () => {
+          const kv = rand(1.5, 8.5, 1);
+          const ans = sig(kv * 1e3 * 1.6e-19);
+          return {
+            question: `An electron is accelerated from rest through a potential difference of ${kv} kV in a vacuum tube. Calculate its kinetic energy gained in joules (J). (e = 1.60 x 10^-19 C)`,
+            hint: `Work done W = e V. Convert kV to volts (x 10^3).`,
+            working: `1. E_k = e V = 1.60e-19 x (${kv} x 10^3)\n2. E_k = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      22: [ // 23. Ohm's Law & Resistance
+        () => {
+          const v = rand(3.0, 12.0, 1), ma = randInt(15, 240);
+          const ans = sig(v / (ma * 1e-3));
+          return {
+            question: `At a potential difference of ${v} V, a filament lamp draws a current of ${ma} mA. Calculate the resistance of the lamp at this operating point.`,
+            hint: `Convert mA to A (x 10^-3), then use R = V / I.`,
+            working: `1. I = ${ma} x 10^-3 A\n2. R = ${v} / (${ma}e-3) = ${ans} ohm`,
+            answer: ans, unit: "ohm"
+          };
+        }
+      ],
+      23: [ // 24. Resistivity
+        () => {
+          const rho = 1.1e-6, L = rand(1.2, 4.5, 1), dMm = rand(0.25, 0.85, 2);
+          const r = (dMm * 1e-3) / 2;
+          const area = Math.PI * r * r;
+          const ans = sig((rho * L) / area);
+          return {
+            question: `A nichrome heating wire (resistivity 1.10 x 10^-6 ohm m) has length ${L} m and diameter ${dMm} mm. Calculate its electrical resistance.`,
+            hint: `Find radius r = d/2 in metres, area A = pi r^2, then use R = rho L / A.`,
+            working: `1. r = ${r.toExponential(3)} m, A = pi r^2 = ${area.toExponential(3)} m^2\n2. R = (1.10e-6 x ${L}) / ${area.toExponential(3)} = ${ans} ohm`,
+            answer: ans, unit: "ohm"
+          };
+        }
+      ],
+      24: [ // 25. Series & Parallel Circuits
+        () => {
+          const r1 = randInt(12, 60), r2 = randInt(15, 80);
+          const ans = sig((r1 * r2) / (r1 + r2));
+          return {
+            question: `Two resistors of resistance ${r1} ohm and ${r2} ohm are connected in parallel. Calculate their combined total resistance.`,
+            hint: `1 / R_total = 1 / R1 + 1 / R2, or R_total = (R1 x R2) / (R1 + R2).`,
+            working: `1. R_total = (${r1} x ${r2}) / (${r1} + ${r2})\n2. R_total = ${ans} ohm`,
+            answer: ans, unit: "ohm"
+          };
+        }
+      ],
+      25: [ // 26. Electrical Power & Kilowatt-Hours
+        () => {
+          const kw = rand(1.8, 3.2, 1), mins = randInt(15, 50), pence = 24;
+          const kwh = kw * (mins / 60);
+          const ans = sig(kwh * pence);
+          return {
+            question: `An electric kettle rated at ${kw} kW is switched on for ${mins} minutes. If electricity costs ${pence} p per kWh, calculate the total cost in pence.`,
+            hint: `Energy in kWh = Power (in kW) x Time (in hours). Multiply by cost per kWh.`,
+            working: `1. Time = ${mins}/60 = ${(mins/60).toFixed(3)} h\n2. Energy = ${kw} x ${(mins/60).toFixed(3)} = ${kwh.toFixed(3)} kWh\n3. Cost = ${ans} p`,
+            answer: ans, unit: "p"
+          };
+        }
+      ],
+      26: [ // 27. Internal Resistance & Lost Volts
+        () => {
+          const emf = rand(6.0, 12.0, 1), r = rand(0.8, 3.5, 1), i = rand(0.4, 1.8, 1);
+          const ans = sig(emf - i * r);
+          return {
+            question: `A battery of e.m.f. ${emf} V and internal resistance ${r} ohm supplies a current of ${i} A to an external circuit. Calculate the terminal potential difference across the battery.`,
+            hint: `Terminal p.d. V = E - I r.`,
+            working: `1. Lost volts = I r = ${i} x ${r} = ${(i*r).toFixed(2)} V\n2. V = ${emf} - ${(i*r).toFixed(2)} = ${ans} V`,
+            answer: ans, unit: "V"
+          };
+        }
+      ],
+      27: [ // 28. Potential Dividers
+        () => {
+          const vin = rand(6.0, 24.0, 1), r1 = randInt(150, 600), r2 = randInt(200, 900);
+          const ans = sig(vin * (r2 / (r1 + r2)));
+          return {
+            question: `A ${r1} ohm resistor and a ${r2} ohm thermistor are connected in series across a ${vin} V supply of negligible internal resistance. Calculate the output p.d. across the thermistor.`,
+            hint: `Potential divider rule: V_out = V_in x (R2 / (R1 + R2)).`,
+            working: `1. V_out = ${vin} x (${r2} / (${r1} + ${r2}))\n2. V_out = ${ans} V`,
+            answer: ans, unit: "V"
+          };
+        }
+      ],
+      28: [ // 29. Progressive Waves & Intensity
+        () => {
+          const p = randInt(20, 120), r = rand(1.5, 6.0, 1);
+          const ans = sig(p / (4 * Math.PI * r * r));
+          return {
+            question: `A point source radiates sound waves uniformly in all directions with an acoustic power of ${p} W. Calculate the wave intensity at a distance of ${r} m from the source.`,
+            hint: `Intensity I = Power / Area = P / (4 pi r^2).`,
+            working: `1. Area = 4 pi (${r})^2 = ${(4*Math.PI*r*r).toFixed(2)} m^2\n2. I = ${p} / ${(4*Math.PI*r*r).toFixed(2)} = ${ans} W m^-2`,
+            answer: ans, unit: "W m^-2"
+          };
+        }
+      ],
+      29: [ // 30. Polarisation & Malus's Law
+        () => {
+          const i0 = randInt(40, 200), deg = randInt(25, 70);
+          const ans = sig(i0 * Math.pow(Math.cos(deg * Math.PI / 180), 2));
+          return {
+            question: `Plane-polarised light of intensity ${i0} W m^-2 passes through an analyser whose transmission axis is at ${deg}° to the plane of polarisation. Calculate the transmitted intensity.`,
+            hint: `Malus's Law: I = I_0 cos^2(theta).`,
+            working: `1. I = ${i0} x cos^2(${deg}°)\n2. I = ${ans} W m^-2`,
+            answer: ans, unit: "W m^-2"
+          };
+        }
+      ],
+      30: [ // 31. Refraction, Snell's Law & TIR
+        () => {
+          const n = rand(1.33, 1.65, 2);
+          const ans = sig(Math.asin(1 / n) * 180 / Math.PI);
+          return {
+            question: `An optical fibre core has a refractive index of ${n} and is surrounded by air (n = 1.00). Calculate the critical angle in degrees at the core-air boundary.`,
+            hint: `sin(C) = 1 / n.`,
+            working: `1. sin(C) = 1 / ${n} = ${(1/n).toFixed(4)}\n2. C = arcsin(${(1/n).toFixed(4)}) = ${ans}°`,
+            answer: ans, unit: "degrees"
+          };
+        }
+      ],
+      31: [ // 32. Superposition & Two-Source Interference
+        () => {
+          const lam = rand(0.02, 0.08, 3), n = pick([1.5, 2.5, 3.5, 4.5]);
+          const ans = sig(n * lam);
+          return {
+            question: `Two coherent microwave transmitters emit waves of wavelength ${lam} m in phase. Calculate the path difference in metres required to produce the ${Math.ceil(n)}th order minimum (destructive interference).`,
+            hint: `Destructive interference occurs when path difference = (n + 0.5) lambda (i.e. ${n} lambda).`,
+            working: `1. Path difference = ${n} x ${lam}\n2. Path difference = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      32: [ // 33. Young's Double Slit & Diffraction Gratings
+        () => {
+          const lamNm = randInt(450, 680), aMm = rand(0.25, 0.65, 2), D = rand(1.5, 3.0, 1);
+          const ans = sig((lamNm * 1e-9 * D) / (aMm * 1e-3));
+          return {
+            question: `Laser light of wavelength ${lamNm} nm illuminates double slits separated by ${aMm} mm. Calculate the fringe separation on a screen placed ${D} m away.`,
+            hint: `Use x = lambda D / a. Convert nm to m (x 10^-9) and mm to m (x 10^-3).`,
+            working: `1. x = (${lamNm}e-9 x ${D}) / (${aMm}e-3)\n2. x = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      33: [ // 34. Stationary Waves
+        () => {
+          const L = rand(0.45, 0.95, 2), f = randInt(180, 440);
+          const lam = 2 * L;
+          const ans = sig(f * lam);
+          return {
+            question: `A stretched guitar string of length ${L} m vibrates in its fundamental mode (first harmonic) at a frequency of ${f} Hz. Calculate the speed of progressive waves along the string.`,
+            hint: `For the fundamental mode on a string fixed at both ends, L = lambda / 2 (so lambda = 2L). Then v = f lambda.`,
+            working: `1. lambda = 2 x ${L} = ${lam.toFixed(2)} m\n2. v = ${f} x ${lam.toFixed(2)} = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      34: [ // 35. Photoelectric Effect
+        () => {
+          const lamNm = randInt(220, 380), phiEv = rand(1.8, 2.6, 1);
+          const ePhoton = (6.63e-34 * 3.00e8) / (lamNm * 1e-9);
+          const phiJ = phiEv * 1.60e-19;
+          const ans = sig(ePhoton - phiJ);
+          return {
+            question: `Ultraviolet light of wavelength ${lamNm} nm strikes a metal surface with work function ${phiEv} eV. Calculate the maximum kinetic energy of the emitted photoelectrons in joules (J). (h = 6.63 x 10^-34 J s, c = 3.00 x 10^8 m s^-1, e = 1.60 x 10^-19 C)`,
+            hint: `Einstein's equation: E_k(max) = (hc / lambda) - phi. Remember to convert phi from eV to joules!`,
+            working: `1. E_photon = (6.63e-34 x 3.00e8) / (${lamNm}e-9) = ${ePhoton.toExponential(3)} J\n2. phi = ${phiEv} x 1.60e-19 = ${phiJ.toExponential(3)} J\n3. E_k(max) = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      35: [ // 36. Electron Diffraction & de Broglie Wavelength
+        () => {
+          const v = rand(1.5, 6.5, 1);
+          const ans = sig(6.63e-34 / (9.11e-31 * v * 1e6));
+          return {
+            question: `Calculate the de Broglie wavelength of an electron travelling at ${v} x 10^6 m s^-1. (h = 6.63 x 10^-34 J s, m_e = 9.11 x 10^-31 kg)`,
+            hint: `Use lambda = h / (m v).`,
+            working: `1. lambda = 6.63e-34 / (9.11e-31 x ${v}e6)\n2. lambda = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      36: [ // 37. Specific Heat Capacity & Latent Heat
+        () => {
+          const m = rand(0.4, 2.2, 1), c = 4180, dt = randInt(18, 65);
+          const ans = sig(m * c * dt);
+          return {
+            question: `Calculate the thermal energy required to raise the temperature of ${m} kg of water (c = 4180 J kg^-1 K^-1) by ${dt} °C.`,
+            hint: `Use E = m c delta theta.`,
+            working: `1. E = ${m} x 4180 x ${dt}\n2. E = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      37: [ // 38. Ideal Gas Laws
+        () => {
+          const n = rand(0.5, 3.5, 1), tC = randInt(20, 95), vL = rand(4.0, 18.0, 1);
+          const T = tC + 273;
+          const ans = sig((n * 8.31 * T) / (vL * 1e-3));
+          return {
+            question: `A sealed cylinder of volume ${vL} litres (${vL} x 10^-3 m^3) contains ${n} moles of an ideal gas at ${tC} °C. Calculate the gas pressure in Pa. (R = 8.31 J mol^-1 K^-1)`,
+            hint: `Convert °C to Kelvin (T = theta + 273), then use p = n R T / V.`,
+            working: `1. T = ${tC} + 273 = ${T} K\n2. p = (${n} x 8.31 x ${T}) / (${vL}e-3) = ${ans} Pa`,
+            answer: ans, unit: "Pa"
+          };
+        }
+      ],
+      38: [ // 39. Kinetic Theory & r.m.s. Speed
+        () => {
+          const tC = randInt(15, 80);
+          const T = tC + 273;
+          const ans = sig(1.5 * 1.38e-23 * T);
+          return {
+            question: `Calculate the mean translational kinetic energy of an ideal gas molecule at a temperature of ${tC} °C. (k = 1.38 x 10^-23 J K^-1)`,
+            hint: `Convert °C to Kelvin, then use E_k = (3/2) k T.`,
+            working: `1. T = ${tC} + 273 = ${T} K\n2. E_k = 1.5 x 1.38e-23 x ${T} = ${ans} J`,
+            answer: ans, unit: "J"
+          };
+        }
+      ],
+      39: [ // 40. Circular Motion & Centripetal Force
+        () => {
+          const m = randInt(800, 1400), v = rand(12.0, 26.0, 1), r = randInt(25, 80);
+          const ans = sig((m * v * v) / r);
+          return {
+            question: `A car of mass ${m} kg rounds a flat circular bend of radius ${r} m at a constant speed of ${v} m s^-1. Calculate the centripetal force acting on the car.`,
+            hint: `Use F = m v^2 / r.`,
+            working: `1. F = (${m} x ${v}^2) / ${r}\n2. F = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      40: [ // 41. Simple Harmonic Motion (SHM)
+        () => {
+          const f = rand(1.5, 6.0, 1), ampCm = rand(2.0, 8.5, 1);
+          const amp = ampCm * 0.01;
+          const ans = sig(2 * Math.PI * f * amp);
+          return {
+            question: `A mass-spring oscillator undergoes SHM with frequency ${f} Hz and amplitude ${ampCm} cm. Calculate its maximum speed.`,
+            hint: `v_max = omega A = 2 pi f A. Convert amplitude to metres.`,
+            working: `1. A = ${ampCm} cm = ${amp.toFixed(3)} m\n2. v_max = 2 pi x ${f} x ${amp.toFixed(3)} = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      41: [ // 42. Gravitational Fields & Escape Velocity
+        () => {
+          const rKm = randInt(6800, 9500);
+          const M = 5.97e24, G = 6.67e-11;
+          const ans = sig((G * M) / Math.pow(rKm * 1e3, 2));
+          return {
+            question: `Calculate the Earth's gravitational field strength g at an altitude where the distance from Earth's centre is ${rKm} km. (G = 6.67 x 10^-11 N m^2 kg^-2, M_Earth = 5.97 x 10^24 kg)`,
+            hint: `Use g = G M / r^2, converting km to metres (x 10^3).`,
+            working: `1. r = ${rKm} x 10^3 m\n2. g = (6.67e-11 x 5.97e24) / (${rKm}e3)^2 = ${ans} N kg^-1`,
+            answer: ans, unit: "N kg^-1"
+          };
+        }
+      ],
+      42: [ // 43. Kepler's Laws & Orbits
+        () => {
+          const rKm = randInt(7000, 42000);
+          const r = rKm * 1e3;
+          const ans = sig(Math.sqrt((6.67e-11 * 5.97e24) / r));
+          return {
+            question: `A satellite is in a circular orbit of radius ${rKm} km around Earth (M = 5.97 x 10^24 kg). Calculate its orbital speed. (G = 6.67 x 10^-11 N m^2 kg^-2)`,
+            hint: `Equate gravitational and centripetal force: G M m / r^2 = m v^2 / r => v = sqrt(GM / r).`,
+            working: `1. r = ${rKm} x 10^3 m\n2. v = sqrt((6.67e-11 x 5.97e24) / ${r.toExponential(3)}) = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      43: [ // 44. Stars, Wien's Law & Stefan-Boltzmann Law
+        () => {
+          const temp = randInt(3200, 12000);
+          const ans = sig(2.90e-3 / temp);
+          return {
+            question: `A star has a surface temperature of ${temp} K. Using Wien's displacement constant (2.90 x 10^-3 m K), calculate its peak emission wavelength in metres.`,
+            hint: `Wien's law: lambda_max x T = 2.90 x 10^-3 m K.`,
+            working: `1. lambda_max = 2.90e-3 / ${temp}\n2. lambda_max = ${ans} m`,
+            answer: ans, unit: "m"
+          };
+        }
+      ],
+      44: [ // 45. Stellar Parallax, Doppler Shift & Hubble's Law
+        () => {
+          const lam0 = 656.3, dLam = rand(2.5, 18.0, 1);
+          const ans = sig((dLam / lam0) * 3.00e8);
+          return {
+            question: `A hydrogen spectral line normally at ${lam0} nm is redshifted by ${dLam} nm in the spectrum of a distant galaxy. Calculate the recession speed of the galaxy in m s^-1. (c = 3.00 x 10^8 m s^-1)`,
+            hint: `Doppler shift formula: delta lambda / lambda = v / c.`,
+            working: `1. v = (${dLam} / ${lam0}) x 3.00e8\n2. v = ${ans} m s^-1`,
+            answer: ans, unit: "m s^-1"
+          };
+        }
+      ],
+      45: [ // 46. Capacitors & Exponential Discharge
+        () => {
+          const cUf = randInt(100, 2200), rKohm = randInt(10, 150);
+          const ans = sig(cUf * 1e-6 * rKohm * 1e3);
+          return {
+            question: `A ${cUf} microfarad capacitor discharges through a ${rKohm} k-ohm resistor. Calculate the time constant (tau) of the discharge circuit in seconds.`,
+            hint: `Time constant tau = R C. Convert microfarads (x 10^-6) and kilo-ohms (x 10^3).`,
+            working: `1. tau = (${rKohm} x 10^3) x (${cUf} x 10^-6)\n2. tau = ${ans} s`,
+            answer: ans, unit: "s"
+          };
+        }
+      ],
+      46: [ // 47. Electric Fields & Coulomb's Law
+        () => {
+          const v = randInt(400, 2500), dMm = rand(4.0, 25.0, 1);
+          const ans = sig(v / (dMm * 1e-3));
+          return {
+            question: `Two parallel metal plates separated by ${dMm} mm have a potential difference of ${v} V between them. Calculate the uniform electric field strength between the plates.`,
+            hint: `For uniform plates, E = V / d. Convert mm to metres (x 10^-3).`,
+            working: `1. E = ${v} / (${dMm}e-3)\n2. E = ${ans} V m^-1`,
+            answer: ans, unit: "V m^-1"
+          };
+        }
+      ],
+      47: [ // 48. Magnetic Flux Density (F = BIL & F = BQv)
+        () => {
+          const bMt = randInt(25, 180), i = rand(1.5, 6.0, 1), lCm = randInt(12, 45);
+          const ans = sig((bMt * 1e-3) * i * (lCm * 1e-2));
+          return {
+            question: `A straight wire of length ${lCm} cm carries a current of ${i} A at right angles to a uniform magnetic field of flux density ${bMt} mT. Calculate the magnetic force acting on the wire.`,
+            hint: `Use F = B I L sin(90°). Convert mT (x 10^-3) and cm (x 10^-2).`,
+            working: `1. F = (${bMt}e-3) x ${i} x (${lCm}e-2)\n2. F = ${ans} N`,
+            answer: ans, unit: "N"
+          };
+        }
+      ],
+      48: [ // 49. Electromagnetic Induction & Transformers
+        () => {
+          const vp = 230, np = randInt(400, 1200), ns = randInt(40, 200);
+          const ans = sig(vp * (ns / np));
+          return {
+            question: `An ideal step-down transformer has ${np} turns on its primary coil and ${ns} turns on its secondary coil. If the primary is connected to a ${vp} V mains supply, calculate the secondary output voltage.`,
+            hint: `Transformer turns ratio: V_s / V_p = N_s / N_p.`,
+            working: `1. V_s = ${vp} x (${ns} / ${np})\n2. V_s = ${ans} V`,
+            answer: ans, unit: "V"
+          };
+        }
+      ],
+      49: [ // 50. Radioactive Decay, Half-Life & E = mc^2
+        () => {
+          const tHalf = rand(4.0, 28.0, 1);
+          const ans = sig(Math.LN2 / tHalf);
+          return {
+            question: `A medical radioactive isotope has a half-life of ${tHalf} hours. Calculate its decay constant (lambda) in hour^-1.`,
+            hint: `Use lambda = ln(2) / t_(1/2) = 0.693 / t_(1/2).`,
+            working: `1. lambda = 0.6931 / ${tHalf}\n2. lambda = ${ans} hour^-1`,
+            answer: ans, unit: "hour^-1"
+          };
+        }
+      ],
+      50: [ // 51. Medical Imaging (X-Ray, Ultrasound, PET)
+        () => {
+          const z1 = 1.63e6, z2 = 1.38e5;
+          const ans = sig(Math.pow((z2 - z1) / (z2 + z1), 2) * 100);
+          return {
+            question: `Ultrasound passes from soft tissue (acoustic impedance Z1 = 1.63 x 10^6 kg m^-2 s^-1) into fat (Z2 = 1.38 x 10^5 kg m^-2 s^-1). Calculate the percentage of intensity reflected at the boundary.`,
+            hint: `Intensity reflection coefficient alpha = ((Z2 - Z1) / (Z2 + Z1))^2. Multiply by 100 for percentage.`,
+            working: `1. alpha = ((1.38e5 - 1.63e6) / (1.38e5 + 1.63e6))^2 = ${Math.pow((z2-z1)/(z2+z1), 2).toFixed(4)}\n2. Percentage reflected = ${ans}%`,
+            answer: ans, unit: "%"
+          };
+        }
+      ]
+    };
 
-      return JSON.stringify(templates[seed % templates.length]());
-    }
-
-async function callPollinations(prompt, seed, asJson) {
-  try {
-    const response = await puter.ai.chat(prompt);
-    const text = typeof response === "string" ? response : response?.message?.content;
-    if (text) return text;
-  } catch (e) {
-    console.error("Puter AI error:", e);
-  }
-  return generateLocalFallback("", seed);
-}
-    generateBtn.addEventListener("click", async () => {
+    generateBtn.addEventListener("click", () => {
+      const idx = topicSelect.selectedIndex;
       const topic = topicSelect.value;
-      const seed = Math.floor(Math.random() * 1000000);
+      const pool = GENERATORS[idx] || GENERATORS[0];
+
+      // Pick a different variation template if multiple exist for this topic
+      let vIdx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && lastVariantMap[idx] === vIdx) {
+        vIdx = (vIdx + 1) % pool.length;
+      }
+      lastVariantMap[idx] = vIdx;
+
+      const generated = pool[vIdx]();
+      currentData = { topic, ...generated };
+
       displayBox.className = "display-box status-neutral";
-      displayBox.textContent = `Generating a brand-new unseen question on: ${topic}...`;
+      displayBox.textContent = `TOPIC: ${topic}\n\n${currentData.question}\n\n(Enter just the number below — standard form like 2.5e-10 is supported)`;
       answerInput.value = "";
-      generateBtn.disabled = true;
-      checkBtn.disabled = true;
-      hintBtn.disabled = true;
+      checkBtn.disabled = false;
+      hintBtn.disabled = false;
       hintUsed = false;
       answeredCurrent = false;
-      const prompt = `Seed ${seed}: Create 1 OCR A-Level Physics calculation question on '${topic}'.
-Solve step-by-step in working BEFORE writing answer so the maths is 100% accurate.
-Single numeric answer only, UK A-Level standard, plain text only (no LaTeX).
-Respond ONLY with raw JSON: {"question":"...","hint":"2-line formula setup hint","working":"step-by-step arithmetic","answer":"numeric_value_only","unit":"..."}`;
-
-      try {
-        const rawText = await callPollinations(prompt, seed, true);
-        const jsonMatch = rawText.match(/{[\s\S]*}/);
-        if (!jsonMatch) throw new Error("Invalid AI response format.");
-        const parsed = JSON.parse(jsonMatch[0]);
-        const expectedNum = parseNumeric(parsed.answer);
-        if (isNaN(expectedNum)) throw new Error("Could not parse numeric answer.");
-        currentData = {
-          topic,
-          question: cleanPlainText(parsed.question),
-          hint: cleanPlainText(parsed.hint),
-          working: cleanPlainText(parsed.working),
-          answer: expectedNum,
-          unit: cleanPlainText(parsed.unit)
-        };
-        displayBox.textContent = `TOPIC: ${topic}\n\n${currentData.question}\n\n(Enter just the number below — standard form like 2.5e-10 is supported)`;
-        checkBtn.disabled = false;
-        hintBtn.disabled = false;
-        answerInput.focus();
-      } catch (err) {
-        displayBox.className = "display-box status-wrong";
-        displayBox.textContent = `Server busy (${err.message}). Wait 2 seconds and click "Generate Unseen Question" again.`;
-      } finally {
-        generateBtn.disabled = false;
-      }
+      answerInput.focus();
     });
 
     hintBtn.addEventListener("click", () => {
@@ -403,16 +837,18 @@ Respond ONLY with raw JSON: {"question":"...","hint":"2-line formula setup hint"
       displayBox.textContent += `\n\n💡 2-LINE HINT: ${currentData.hint}`;
     });
 
-    checkBtn.addEventListener("click", async () => {
+    checkBtn.addEventListener("click", () => {
       if (!currentData) return;
       const userGuess = parseNumeric(answerInput.value);
       if (isNaN(userGuess)) {
         alert("Type a valid number in the box (without units)!");
         return;
       }
+
       checkBtn.disabled = true;
-      const tolerance = currentData.answer === 0 ? 0.01 : Math.abs(currentData.answer * 0.025);
+      const tolerance = currentData.answer === 0 ? 0.01 : Math.abs(currentData.answer * 0.03);
       const isCorrect = Math.abs(userGuess - currentData.answer) <= tolerance;
+
       if (!answeredCurrent) {
         answeredCurrent = true;
         totalCount++;
@@ -424,6 +860,7 @@ Respond ONLY with raw JSON: {"question":"...","hint":"2-line formula setup hint"
         }
         updateScoreboard();
       }
+
       if (isCorrect) {
         displayBox.className = "display-box status-correct";
         displayBox.textContent += `\n\n✅ FULL MARKS! Exact answer: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
@@ -431,34 +868,10 @@ Respond ONLY with raw JSON: {"question":"...","hint":"2-line formula setup hint"
         displayBox.className = "display-box status-wrong";
         displayBox.textContent += `\n\n❌ Not quite! You entered: ${userGuess} | Expected: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
       }
-        try {
-          const seed = Math.floor(Math.random() * 1000000);
-          const tutorPrompt = `You are a clear, friendly UK A-Level Physics tutor talking directly to the student ('you').
-Use ONLY plain text (no LaTeX). Format your reply as exactly 3 short bullet points separated by blank lines:
-- Formula: [formula used]
-- Your slip-up: [1 short sentence on why ${userGuess} was off]
-- Steps: [clean line-by-line calculation to get ${currentData.answer} ${currentData.unit}]
-
-Question: "${currentData.question}". Correct answer: ${currentData.answer} ${currentData.unit}. Student guessed: ${userGuess}.`;
-          const feedback = cleanPlainText(await callPollinations(tutorPrompt, seed, false));
-          displayBox.textContent = displayBox.textContent.replace(
-            "Analysing where the calculation went off...",
-            `--- Step-by-Step Feedback ---\n${feedback}`
-          );
-        } catch {
-          displayBox.textContent = displayBox.textContent.replace(
-            "Analysing where the calculation went off...",
-            `--- Step-by-Step Working ---\n${currentData.working}`
-          );
-        }
-      }
-    );
+    });
 
     answerInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !checkBtn.disabled) {
         checkBtn.click();
       }
     });
-  </script>
-</body>
-</html>
