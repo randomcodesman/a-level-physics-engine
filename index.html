@@ -1,3 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="description" content="Free OCR A-Level Physics (H556) unseen calculation question generator across all 51 Year 12 and Year 13 topics, with instant marking, 2-line formula hints, and step-by-step feedback." />
+  <meta name="keywords" content="OCR A Physics, A Level Physics questions, H556 revision, OCR Physics calculator practice, unseen physics questions" />
+  <meta name="robots" content="index, follow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR A Physics - Unseen Question Trainer</title>
+  <style>
+    :root {
+      --bg-dark: #121216;
+      --panel-dark: #18181e;
+      --input-dark: #24242d;
+      --gold: #dab266;
+      --silver: #d2d2dc;
+      --green: #78e68c;
+      --red: #ff8282;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--gold);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--silver);
+      font-size: 0.9rem;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--panel-dark);
+      border: 1px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+
+    select, input, button {
+      background-color: var(--input-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    select {
+      flex: 1;
+      min-width: 260px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    input {
+      color: #ffffff;
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: bold;
+    }
+
+    input::placeholder {
+      color: #888896;
+      font-weight: normal;
+    }
+
+    button {
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #30303d;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      color: var(--silver);
+      border-color: var(--silver);
+    }
+
+    .display-box {
+      background-color: var(--panel-dark);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 24px 28px;
+      min-height: 320px;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    .status-correct { color: var(--green); }
+    .status-wrong { color: var(--red); }
+    .status-neutral { color: var(--gold); }
+
+    .status-bar {
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--silver);
+    }
+
+    .streak-badge {
+      font-weight: bold;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>OCR A-Level Physics — Unseen Question Trainer</h1>
+      <p>Infinite exam-style calculation practice across all 51 H556 sub-topics</p>
+    </header>
+
+    <div class="bar status-bar">
+      <div>Mode: <strong>Instant Offline &amp; Online Engine (Zero Popups)</strong></div>
+      <div class="streak-badge" id="scoreDisplay">Score: 0 / 0 | Streak: 0</div>
+    </div>
+
+    <div class="bar">
+      <select id="topicSelect"></select>
+      <button id="generateBtn">Generate Unseen Question</button>
+    </div>
+
+    <div id="displayBox" class="display-box status-neutral">Pick any of the 51 OCR A Physics topics above and click "Generate Unseen Question".
+
+• Instant topic-matched questions with zero popups or sign-ups.
+• Stuck on a formula? Click "2-Line Hint" below without spoiling the answer.
+• Standard form works directly in the answer box (e.g. 2.54e-10).</div>
+
+    <div class="bar">
+      <label for="answerInput" style="color: var(--silver); font-weight: 600;">Your numeric answer:</label>
+      <input type="text" id="answerInput" placeholder="e.g. 240 or 1.5e-3" style="width: 180px;" />
+      <button id="checkBtn" disabled>Check Answer</button>
+      <button id="hintBtn" class="btn-secondary" disabled>2-Line Hint</button>
+    </div>
+  </div>
+
+  <script>
     const TOPICS = [
       // MODULE 1 & 2: Foundations & Practicals
       "SI Units, Prefixes and Base Unit Derivations",
@@ -98,7 +283,6 @@
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const sig = (num, sf = 3) => Number(num.toPrecision(sf));
 
-    // Distinct, topic-accurate generators for all 51 OCR A Physics topics (each with multiple variations)
     const GENERATORS = {
       0: [ // 1. SI Units, Prefixes
         () => {
@@ -149,7 +333,7 @@
         () => {
           const x1 = rand(1.0, 2.5, 1), y1 = rand(2.0, 6.0, 1);
           const x2 = rand(6.0, 10.0, 1), y2 = rand(18.0, 35.0, 1);
-          const ans = sig((y2 - y1) / (x2 - x1));
+          const ans = sig((y2 - y1) / ((x2 - x1) * 0.01));
           return {
             question: `A line of best fit on a force-extension graph passes through (${x1} cm, ${y1} N) and (${x2} cm, ${y2} N). Calculate the spring constant k in N m^-1 from the gradient.`,
             hint: `Gradient = delta F / delta x. Remember to convert extension from cm to metres.`,
@@ -779,99 +963,89 @@
           };
         }
       ],
-      49: [ // 50. Radioactive Decay, Half-Life & E = mc^2
-        () => {
-          const tHalf = rand(4.0, 28.0, 1);
-          const ans = sig(Math.LN2 / tHalf);
-          return {
-            question: `A medical radioactive isotope has a half-life of ${tHalf} hours. Calculate its decay constant (lambda) in hour^-1.`,
-            hint: `Use lambda = ln(2) / t_(1/2) = 0.693 / t_(1/2).`,
-            working: `1. lambda = 0.6931 / ${tHalf}\n2. lambda = ${ans} hour^-1`,
-            answer: ans, unit: "hour^-1"
-          };
-        }
-      ],
-      50: [ // 51. Medical Imaging (X-Ray, Ultrasound, PET)
-        () => {
-          const z1 = 1.63e6, z2 = 1.38e5;
-          const ans = sig(Math.pow((z2 - z1) / (z2 + z1), 2) * 100);
-          return {
-            question: `Ultrasound passes from soft tissue (acoustic impedance Z1 = 1.63 x 10^6 kg m^-2 s^-1) into fat (Z2 = 1.38 x 10^5 kg m^-2 s^-1). Calculate the percentage of intensity reflected at the boundary.`,
-            hint: `Intensity reflection coefficient alpha = ((Z2 - Z1) / (Z2 + Z1))^2. Multiply by 100 for percentage.`,
-            working: `1. alpha = ((1.38e5 - 1.63e6) / (1.38e5 + 1.63e6))^2 = ${Math.pow((z2-z1)/(z2+z1), 2).toFixed(4)}\n2. Percentage reflected = ${ans}%`,
-            answer: ans, unit: "%"
-          };
-        }
-      ]
-    };
-
-    generateBtn.addEventListener("click", () => {
-      const idx = topicSelect.selectedIndex;
-      const topic = topicSelect.value;
-      const pool = GENERATORS[idx] || GENERATORS[0];
-
-      // Pick a different variation template if multiple exist for this topic
-      let vIdx = Math.floor(Math.random() * pool.length);
-      if (pool.length > 1 && lastVariantMap[idx] === vIdx) {
-        vIdx = (vIdx + 1) % pool.length;
-      }
-      lastVariantMap[idx] = vIdx;
-
-      const generated = pool[vIdx]();
-      currentData = { topic, ...generated };
-
-      displayBox.className = "display-box status-neutral";
-      displayBox.textContent = `TOPIC: ${topic}\n\n${currentData.question}\n\n(Enter just the number below — standard form like 2.5e-10 is supported)`;
-      answerInput.value = "";
-      checkBtn.disabled = false;
-      hintBtn.disabled = false;
-      hintUsed = false;
-      answeredCurrent = false;
-      answerInput.focus();
-    });
-
-    hintBtn.addEventListener("click", () => {
-      if (!currentData || hintUsed) return;
-      hintUsed = true;
-      hintBtn.disabled = true;
-      displayBox.textContent += `\n\n💡 2-LINE HINT: ${currentData.hint}`;
-    });
-
-    checkBtn.addEventListener("click", () => {
-      if (!currentData) return;
-      const userGuess = parseNumeric(answerInput.value);
-      if (isNaN(userGuess)) {
-        alert("Type a valid number in the box (without units)!");
-        return;
-      }
-
-      checkBtn.disabled = true;
-      const tolerance = currentData.answer === 0 ? 0.01 : Math.abs(currentData.answer * 0.03);
-      const isCorrect = Math.abs(userGuess - currentData.answer) <= tolerance;
-
-      if (!answeredCurrent) {
-        answeredCurrent = true;
-        totalCount++;
-        if (isCorrect) {
-          correctCount++;
-          streak++;
-        } else {
-          streak = 0;
-        }
-        updateScoreboard();
-      }
-
-      if (isCorrect) {
-        displayBox.className = "display-box status-correct";
-        displayBox.textContent += `\n\n✅ FULL MARKS! Exact answer: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
-      } else {
-        displayBox.className = "display-box status-wrong";
-        displayBox.textContent += `\n\n❌ Not quite! You entered: ${userGuess} | Expected: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
-      }
-    });
-
-    answerInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !checkBtn.disabled) {
-        checkBtn.click();
-      }
-    });
+      49: [ // 50. Radioactive Decay, Half-Life & E =
+mc^2
+() => {
+const tHalf = rand(4.0, 28.0, 1);
+const ans = sig(Math.LN2 / tHalf);
+return {
+question: A medical radioactive isotope has a half-life of ${tHalf} hours. Calculate its decay constant (lambda) in hour^-1.,
+hint: Use lambda = ln(2) / t_(1/2) = 0.693 / t_(1/2).,
+working: 1. lambda = 0.6931 / ${tHalf}\n2. lambda = ${ans} hour^-1,
+answer: ans, unit: "hour^-1"
+};
+}
+],
+50: [ // 51. Medical Imaging (X-Ray, Ultrasound, PET)
+() => {
+const z1 = 1.63e6, z2 = 1.38e5;
+const ans = sig(Math.pow((z2 - z1) / (z2 + z1), 2) * 100);
+return {
+question: Ultrasound passes from soft tissue (acoustic impedance Z1 = 1.63 x 10^6 kg m^-2 s^-1) into fat (Z2 = 1.38 x 10^5 kg m^-2 s^-1). Calculate the percentage of intensity reflected at the boundary.,
+hint: Intensity reflection coefficient alpha = ((Z2 - Z1) / (Z2 + Z1))^2. Multiply by 100 for percentage.,
+working: 1. alpha = ((1.38e5 - 1.63e6) / (1.38e5 + 1.63e6))^2 = ${Math.pow((z2-z1)/(z2+z1), 2).toFixed(4)}\n2. Percentage reflected = ${ans}%,
+answer: ans, unit: "%"
+};
+}
+]
+};
+generateBtn.addEventListener("click", () => {
+const idx = topicSelect.selectedIndex;
+const topic = topicSelect.value;
+const pool = GENERATORS[idx] || GENERATORS [0];
+let vIdx = Math.floor(Math.random() * pool.length);
+if (pool.length > 1 && lastVariantMap[idx] === vIdx) {
+vIdx = (vIdx + 1) % pool.length;
+}
+lastVariantMap[idx] = vIdx;
+const generated = poolvIdx;
+currentData = { topic, ...generated };
+displayBox.className = "display-box status-neutral";
+displayBox.textContent = TOPIC: ${topic}\n\n${currentData.question}\n\n(Enter just the number below — standard form like 2.5e-10 is supported);
+answerInput.value = "";
+checkBtn.disabled = false;
+hintBtn.disabled = false;
+hintUsed = false;
+answeredCurrent = false;
+answerInput.focus();
+});
+hintBtn.addEventListener("click", () => {
+if (!currentData || hintUsed) return;
+hintUsed = true;
+hintBtn.disabled = true;
+displayBox.textContent += \n\n💡 2-LINE HINT: ${currentData.hint};
+});
+checkBtn.addEventListener("click", () => {
+if (!currentData) return;
+const userGuess = parseNumeric(answerInput.value);
+if (isNaN(userGuess)) {
+alert("Type a valid number in the box (without units)!");
+return;
+}
+checkBtn.disabled = true;
+const tolerance = currentData.answer === 0 ? 0.01 : Math.abs(currentData.answer * 0.03);
+const isCorrect = Math.abs(userGuess - currentData.answer) <= tolerance;
+if (!answeredCurrent) {
+answeredCurrent = true;
+totalCount++;
+if (isCorrect) {
+correctCount++;
+streak++;
+} else {
+streak = 0;
+}
+updateScoreboard();
+}
+if (isCorrect) {
+displayBox.className = "display-box status-correct";
+displayBox.textContent += \n\n✅ FULL MARKS! Exact answer: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working};
+} else {
+displayBox.className = "display-box status-wrong";
+displayBox.textContent += \n\n❌ Not quite! You entered: ${userGuess} | Expected: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working};
+}
+});
+answerInput.addEventListener("keydown", (e) => {
+if (e.key === "Enter" && !checkBtn.disabled) {
+checkBtn.click();
+}
+});  '''
