@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://js.puter.com"></script>
+  <meta name="description" content="Free OCR A-Level Physics (H556) unseen calculation question generator across all 51 Year 12 and Year 13 topics, with instant marking, 2-line formula hints, and step-by-step feedback." />
+  <meta name="keywords" content="OCR A Physics, A Level Physics questions, H556 revision, OCR Physics calculator practice, unseen physics questions" />
+  <meta name="robots" content="index, follow" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR A Physics - Unseen Question Trainer</title>
+  <style>
+    :root {
+      --bg-dark: #121216;
+      --panel-dark: #18181e;
+      --input-dark: #24242d;
+      --gold: #dab266;
+      --silver: #d2d2dc;
+      --green: #78e68c;
+      --red: #ff8282;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--gold);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--silver);
+      font-size: 0.9rem;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--panel-dark);
+      border: 1px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+
+    select, input, button {
+      background-color: var(--input-dark);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    select {
+      flex: 1;
+      min-width: 260px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    input {
+      color: #ffffff;
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: bold;
+    }
+
+    input::placeholder {
+      color: #888896;
+      font-weight: normal;
+    }
+
+    button {
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #30303d;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      color: var(--silver);
+      border-color: var(--silver);
+    }
+
+    .display-box {
+      background-color: var(--panel-dark);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 24px 28px;
+      min-height: 320px;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    .status-correct { color: var(--green); }
+    .status-wrong { color: var(--red); }
+    .status-neutral { color: var(--gold); }
+
+    .status-bar {
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--silver);
+    }
+
+    .streak-badge {
+      font-weight: bold;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>OCR A-Level Physics — Unseen Question Trainer</h1>
+      <p>Infinite exam-style calculation practice across all 51 H556 sub-topics</p>
+    </header>
+
+    <!-- Status & Score Bar (Zero API key required for visitors!) -->
+    <div class="bar status-bar">
+      <div>Mode: <strong>Free Public Access (No Key Needed)</strong></div>
+      <div class="streak-badge" id="scoreDisplay">Score: 0 / 0 | Streak: 0</div>
+    </div>
+
+    <!-- Top Bar: Topic Selector + Generate Button -->
+    <div class="bar">
+      <select id="topicSelect"></select>
+      <button id="generateBtn">Generate Unseen Question</button>
+    </div>
+
+    <!-- Main Question & Feedback Display -->
+    <div id="displayBox" class="display-box status-neutral">Pick any of the 51 OCR A Physics topics above and click "Generate Unseen Question".
+
+• No sign-up or API key required — ready to use immediately.
+• Stuck on a formula? Click "2-Line Hint" below without spoiling the answer.
+• Standard form works directly in the answer box (e.g. 2.54e-10).</div>
+
+    <!-- Bottom Bar: Answer Box + Check + Hint -->
+    <div class="bar">
+      <label for="answerInput" style="color: var(--silver); font-weight: 600;">Your numeric answer:</label>
+      <input type="text" id="answerInput" placeholder="e.g. 240 or 1.5e-3" style="width: 180px;" />
+      <button id="checkBtn" disabled>Check Answer</button>
+      <button id="hintBtn" class="btn-secondary" disabled>2-Line Hint</button>
+    </div>
+  </div>
+
+  <script>
+    // Optional: If you want to use a Pollinations Publishable Key (pk_...) later, paste it here:
+    const PUBLIC_KEY = "";
+
+    const TOPICS = [
+      // MODULE 1 & 2: Foundations & Practicals
+      "SI Units, Prefixes and Base Unit Derivations",
+      "Percentage Uncertainties and Combining Errors",
+      "Graph Gradients, Intercepts and Error Bars",
+      "Scalars, Vectors and Resolving Components",
+      // MODULE 3: Forces & Motion (Year 12)
+      "Constant Acceleration (SUVAT) Equations",
+      "Free Fall and Stopping Distances",
+      "Projectile Motion (Horizontal and Angled Launches)",
+      "Newton's Laws and F = ma on Inclined Planes",
+      "Drag, Terminal Velocity and Fluid Resistance",
+      "Triangle of Forces and Three-Force Equilibrium",
+      "Moments, Principle of Moments and Levers",
+      "Couples, Torque and Centre of Gravity",
+      "Density, Liquid Pressure (p = hpg) and Upthrust",
+      "Work Done (W = Fx cos theta) and Energy Transfers",
+      "Kinetic Energy, Gravitational Potential Energy and Efficiency",
+      "Mechanical Power (P = W/t and P = Fv)",
+      "Hooke's Law, Springs in Series/Parallel and Elastic Energy",
+      "Stress, Strain and the Young Modulus",
+      "Linear Momentum and Conservation in Collisions",
+      "Impulse (F dt = dp) and Force-Time Graphs",
+      // MODULE 4: Electrons, Waves & Photons (Year 12)
+      "Charge, Current and Mean Drift Velocity (I = Anev)",
+      "Potential Difference, EMF and Electronvolt (eV)",
+      "Ohm's Law, Resistance and I-V Characteristics",
+      "Resistivity and Temperature Effects (Thermistors/LDRs)",
+      "Series and Parallel Circuits (Kirchhoff's Laws)",
+      "Electrical Power (P = IV, I^2R, V^2/R) and Kilowatt-Hours",
+      "Internal Resistance and Lost Volts (E = I(R + r))",
+      "Potential Dividers and Sensor Circuits",
+      "Progressive Waves, Wave Speed and Intensity",
+      "Polarisation and Malus's Law",
+      "Refraction, Snell's Law and Total Internal Reflection",
+      "Superposition, Coherence and Two-Source Interference",
+      "Young's Double-Slit Experiment and Diffraction Gratings",
+      "Stationary Waves on Strings and in Air Columns",
+      "The Photoelectric Effect and Threshold Frequency",
+      "Electron Diffraction and de Broglie Wavelength",
+      // MODULE 5: Further Mechanics, Thermal & Astro (Year 13)
+      "Specific Heat Capacity and Specific Latent Heat",
+      "Ideal Gas Laws, Mole Calculations and pV = NkT",
+      "Root Mean Square (r.m.s.) Speed and Kinetic Theory",
+      "Circular Motion, Angular Velocity and Centripetal Force",
+      "Simple Harmonic Motion (SHM) Equations and Energy",
+      "Gravitational Field Strength, Potential and Escape Velocity",
+      "Kepler's Laws and Planetary/Satellite Orbits",
+      "Stars, Wien's Displacement Law and Stefan-Boltzmann Law",
+      "Stellar Parallax, Doppler Shift and Hubble's Law",
+      // MODULE 6: Fields, Nuclear & Medical (Year 13)
+      "Capacitors, Energy Stored and RC Exponential Discharge",
+      "Electric Fields, Coulomb's Law and Uniform Plates",
+      "Magnetic Flux Density (F = BIL and F = BQv)",
+      "Electromagnetic Induction, Faraday's Law and Transformers",
+      "Radioactive Decay, Half-Life and Binding Energy (E = mc^2)",
+      "Medical Imaging (X-Ray Attenuation, Ultrasound and PET Scans)"
+    ];
+
+    const topicSelect = document.getElementById("topicSelect");
+    const generateBtn = document.getElementById("generateBtn");
+    const displayBox = document.getElementById("displayBox");
+    const answerInput = document.getElementById("answerInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+
+    // Populate dropdown immediately on load
+    TOPICS.forEach((topic, index) => {
+      const opt = document.createElement("option");
+      opt.value = topic;
+      opt.textContent = `${index + 1}. ${topic}`;
+      topicSelect.appendChild(opt);
+    });
+
+    let currentData = null;
+    let hintUsed = false;
+    let answeredCurrent = false;
+    let correctCount = 0;
+    let totalCount = 0;
+    let streak = 0;
+
+    function updateScoreboard() {
+      scoreDisplay.textContent = `Score: ${correctCount} / ${totalCount} | Streak: ${streak}`;
+    }
+
+    function cleanPlainText(str) {
+      return (str || "")
+        .replace(/\\\(|\\\)|\\\[|\\\]/g, "")
+        .replace(/\\text\{([^}]*)\}/g, "$1")
+        .replace(/\\times/g, "x")
+        .replace(/\\approx/g, "~")
+        .trim();
+    }
+
+    function parseNumeric(val) {
+      const cleaned = String(val)
+        .replace(/−/g, "-")
+        .replace(/\s*[x×*]\s*10\^?/gi, "e")
+        .replace(/[^0-9.\-eE]/g, "")
+        .replace(/(?<!^)(?<![eE])-/g, "e-");
+      return parseFloat(cleaned);
+    }
+        function generateLocalFallback(topic, seed) {
+      // Deterministic-feeling random numbers per click
+      const r = (min, max, dp = 1) => {
+        const val = min + Math.random() * (max - min);
+        return Number(val.toFixed(dp));
+      };
+
+      const templates = [
+        () => {
+          const m = r(1.2, 8.5, 1), v = r(2.0, 9.0, 1);
+          const rho = Number((m / (v * 1e-4)).toFixed(0));
+          const u = Number((1000 * 9.81 * v * 1e-4).toFixed(2));
+          const ans = Number((m * 9.81 - u).toFixed(2));
+          return {
+            question: `A solid metal block of mass ${m} kg and volume ${v} x 10^-4 m^3 is fully submerged in water (density 1000 kg m^-3). Calculate the resultant downward force on the block. (g = 9.81 N kg^-1)`,
+            hint: `Resultant downward force = Weight (mg) - Upthrust (rho_fluid * g * V).`,
+            working: `1. Weight = ${m} x 9.81 = ${(m * 9.81).toFixed(2)} N\n2. Upthrust = 1000 x 9.81 x ${v}e-4 = ${u} N\n3. Resultant = ${(m * 9.81).toFixed(2)} - ${u} = ${ans} N`,
+            answer: ans,
+            unit: "N"
+          };
+        },
+        () => {
+          const u = r(4.0, 18.0, 1), a = r(1.5, 5.5, 1), t = r(3.0, 9.0, 1);
+          const ans = Number((u * t + 0.5 * a * t * t).toFixed(1));
+          return {
+            question: `A car travelling at ${u} m s^-1 accelerates uniformly at ${a} m s^-2 for ${t} s. Calculate the total displacement covered during this time.`,
+            hint: `Use s = ut + 0.5 a t^2.`,
+            working: `1. s = (${u} x ${t}) + 0.5 x ${a} x ${t}^2\n2. s = ${(u * t).toFixed(2)} + ${(0.5 * a * t * t).toFixed(2)} = ${ans} m`,
+            answer: ans,
+            unit: "m"
+          };
+        },
+        () => {
+          const v = r(6.0, 24.0, 1), r1 = r(10, 40, 0), r2 = r(15, 60, 0);
+          const ans = Number((v * (r2 / (r1 + r2))).toFixed(2));
+          return {
+            question: `A potential divider has a ${r1} ohm resistor and a ${r2} ohm resistor connected in series across a ${v} V supply of negligible internal resistance. Calculate the p.d. across the ${r2} ohm resistor.`,
+            hint: `Use V_out = V_in x (R2 / (R1 + R2)).`,
+            working: `1. V_out = ${v} x (${r2} / (${r1} + ${r2}))\n2. V_out = ${ans} V`,
+            answer: ans,
+            unit: "V"
+          };
+        }
+      ];
+
+      return JSON.stringify(templates[seed % templates.length]());
+    }
+
+async function callPollinations(prompt, seed, asJson) {
+  try {
+    const response = await puter.ai.chat(prompt);
+    const text = typeof response === "string" ? response : response?.message?.content;
+    if (text) return text;
+  } catch (e) {
+    console.error("Puter AI error:", e);
+  }
+  return generateLocalFallback("", seed);
+}
+    generateBtn.addEventListener("click", async () => {
+      const topic = topicSelect.value;
+      const seed = Math.floor(Math.random() * 1000000);
+      displayBox.className = "display-box status-neutral";
+      displayBox.textContent = `Generating a brand-new unseen question on: ${topic}...`;
+      answerInput.value = "";
+      generateBtn.disabled = true;
+      checkBtn.disabled = true;
+      hintBtn.disabled = true;
+      hintUsed = false;
+      answeredCurrent = false;
+      const prompt = `Seed ${seed}: Create 1 OCR A-Level Physics calculation question on '${topic}'.
+Solve step-by-step in working BEFORE writing answer so the maths is 100% accurate.
+Single numeric answer only, UK A-Level standard, plain text only (no LaTeX).
+Respond ONLY with raw JSON: {"question":"...","hint":"2-line formula setup hint","working":"step-by-step arithmetic","answer":"numeric_value_only","unit":"..."}`;
+
+      try {
+        const rawText = await callPollinations(prompt, seed, true);
+        const jsonMatch = rawText.match(/{[\s\S]*}/);
+        if (!jsonMatch) throw new Error("Invalid AI response format.");
+        const parsed = JSON.parse(jsonMatch[0]);
+        const expectedNum = parseNumeric(parsed.answer);
+        if (isNaN(expectedNum)) throw new Error("Could not parse numeric answer.");
+        currentData = {
+          topic,
+          question: cleanPlainText(parsed.question),
+          hint: cleanPlainText(parsed.hint),
+          working: cleanPlainText(parsed.working),
+          answer: expectedNum,
+          unit: cleanPlainText(parsed.unit)
+        };
+        displayBox.textContent = `TOPIC: ${topic}\n\n${currentData.question}\n\n(Enter just the number below — standard form like 2.5e-10 is supported)`;
+        checkBtn.disabled = false;
+        hintBtn.disabled = false;
+        answerInput.focus();
+      } catch (err) {
+        displayBox.className = "display-box status-wrong";
+        displayBox.textContent = `Server busy (${err.message}). Wait 2 seconds and click "Generate Unseen Question" again.`;
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    hintBtn.addEventListener("click", () => {
+      if (!currentData || hintUsed) return;
+      hintUsed = true;
+      hintBtn.disabled = true;
+      displayBox.textContent += `\n\n💡 2-LINE HINT: ${currentData.hint}`;
+    });
+
+    checkBtn.addEventListener("click", async () => {
+      if (!currentData) return;
+      const userGuess = parseNumeric(answerInput.value);
+      if (isNaN(userGuess)) {
+        alert("Type a valid number in the box (without units)!");
+        return;
+      }
+      checkBtn.disabled = true;
+      const tolerance = currentData.answer === 0 ? 0.01 : Math.abs(currentData.answer * 0.025);
+      const isCorrect = Math.abs(userGuess - currentData.answer) <= tolerance;
+      if (!answeredCurrent) {
+        answeredCurrent = true;
+        totalCount++;
+        if (isCorrect) {
+          correctCount++;
+          streak++;
+        } else {
+          streak = 0;
+        }
+        updateScoreboard();
+      }
+      if (isCorrect) {
+        displayBox.className = "display-box status-correct";
+        displayBox.textContent += `\n\n✅ FULL MARKS! Exact answer: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
+      } else {
+        displayBox.className = "display-box status-wrong";
+        displayBox.textContent += `\n\n❌ Not quite! You entered: ${userGuess} | Expected: ${currentData.answer} ${currentData.unit}\n\n--- Step-by-Step Solution ---\n${currentData.working}`;
+      }
+        try {
+          const seed = Math.floor(Math.random() * 1000000);
+          const tutorPrompt = `You are a clear, friendly UK A-Level Physics tutor talking directly to the student ('you').
+Use ONLY plain text (no LaTeX). Format your reply as exactly 3 short bullet points separated by blank lines:
+- Formula: [formula used]
+- Your slip-up: [1 short sentence on why ${userGuess} was off]
+- Steps: [clean line-by-line calculation to get ${currentData.answer} ${currentData.unit}]
+
+Question: "${currentData.question}". Correct answer: ${currentData.answer} ${currentData.unit}. Student guessed: ${userGuess}.`;
+          const feedback = cleanPlainText(await callPollinations(tutorPrompt, seed, false));
+          displayBox.textContent = displayBox.textContent.replace(
+            "Analysing where the calculation went off...",
+            `--- Step-by-Step Feedback ---\n${feedback}`
+          );
+        } catch {
+          displayBox.textContent = displayBox.textContent.replace(
+            "Analysing where the calculation went off...",
+            `--- Step-by-Step Working ---\n${currentData.working}`
+          );
+        }
+      }
+    );
+
+    answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !checkBtn.disabled) {
+        checkBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
